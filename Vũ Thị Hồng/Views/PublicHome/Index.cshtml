@@ -1,0 +1,507 @@
+﻿@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_LayoutPublic.cshtml";
+}
+
+<style>
+    /* NHÚNG FONT CAO CẤP */
+    @@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+    /* TỔNG QUAN GIAO DIỆN MỚI */
+    body, h1, h2, h3, h4, h5, h6, p, span, a, input, select, button {
+        font-family: 'Poppins', sans-serif;
+    }
+    
+    .bg-light-luxury {
+        background-color: #f8fafc; /* Xám nhạt cao cấp */
+    }
+
+    /* =========================================
+       HERO BANNER - LUXURY 2026
+    ========================================= */
+    .luxury-hero {
+        position: relative;
+        height: 650px;
+        background-image: url('https://onetouchmedia.vn/wp-content/uploads/2019/10/N.NT-65-1024x683.jpg');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .luxury-hero-overlay {
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+        /* Overlay gradient trắng trong suốt */
+        background: linear-gradient(to bottom, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.95));
+        z-index: 1;
+    }
+
+    .luxury-hero-content {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        width: 100%;
+        max-width: 1100px;
+        padding: 0 20px;
+        animation: fadeInUp 1s ease-out;
+    }
+
+    .luxury-title {
+        font-size: 56px;
+        font-weight: 700;
+        color: #0f4c81; /* Xanh Navy nhạt */
+        margin-bottom: 15px;
+        line-height: 1.2;
+        text-shadow: 0 4px 15px rgba(255, 255, 255, 0.8);
+    }
+    
+    .luxury-subtitle {
+        font-size: 20px;
+        color: #475569;
+        font-weight: 400;
+        margin-bottom: 45px;
+        letter-spacing: 1px;
+    }
+
+    /* Form Tìm Kiếm - Glassmorphism */
+    .luxury-search-form {
+        background: rgba(255, 255, 255, 0.5);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        border-radius: 20px;
+        padding: 20px;
+        box-shadow: 0 15px 35px rgba(15, 76, 129, 0.08);
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .luxury-search-field {
+        flex: 1;
+        min-width: 200px;
+    }
+
+    .luxury-search-field input, 
+    .luxury-search-field select {
+        width: 100%;
+        height: 56px;
+        border-radius: 16px;
+        border: 1px solid rgba(15, 76, 129, 0.15);
+        padding: 0 20px;
+        font-size: 15px;
+        color: #0f4c81;
+        background: #ffffff;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+    }
+
+    .luxury-search-field input:focus, 
+    .luxury-search-field select:focus {
+        outline: none;
+        border-color: #d4af37;
+        box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.15);
+    }
+
+    .luxury-btn-search {
+        height: 56px;
+        padding: 0 40px;
+        background: #d4af37; /* Vàng Champagne */
+        color: #ffffff;
+        border: none;
+        border-radius: 16px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
+    }
+
+    .luxury-btn-search:hover {
+        background: #0f4c81;
+        transform: translateY(-3px);
+        box-shadow: 0 12px 25px rgba(15, 76, 129, 0.3);
+    }
+
+    /* =========================================
+       SECTION CHUNG & HEADING
+    ========================================= */
+    .luxury-section {
+        padding: 90px 0;
+    }
+
+    .section-heading-wrap {
+        text-align: center;
+        margin-bottom: 60px;
+    }
+
+    .section-subheading {
+        color: #d4af37;
+        font-size: 14px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        display: block;
+        margin-bottom: 12px;
+    }
+
+    .section-title {
+        font-size: 40px;
+        color: #0f4c81;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    /* =========================================
+       ROOM CARDS (CARD KHÁCH SẠN HIỆN ĐẠI)
+    ========================================= */
+    .luxury-card {
+        background: #ffffff;
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(15, 76, 129, 0.06);
+        transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        margin-bottom: 30px;
+        position: relative;
+        border: 1px solid rgba(0,0,0,0.03);
+    }
+
+    .luxury-card:hover {
+        transform: translateY(-12px);
+        box-shadow: 0 25px 50px rgba(15, 76, 129, 0.15);
+    }
+
+    .luxury-card-img {
+        height: 280px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .luxury-card-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s ease;
+    }
+
+    .luxury-card:hover .luxury-card-img img {
+        transform: scale(1.08);
+    }
+
+    /* Badges */
+    .badge-luxury-hot {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        background: linear-gradient(135deg, #d4af37, #b5952f);
+        color: #fff;
+        padding: 6px 18px;
+        border-radius: 30px;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 1px;
+        z-index: 2;
+        box-shadow: 0 6px 15px rgba(212, 175, 55, 0.4);
+    }
+
+    .badge-luxury-sale {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: #e11d48; /* Đỏ cao cấp */
+        color: #fff;
+        padding: 6px 18px;
+        border-radius: 30px;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        z-index: 2;
+        box-shadow: 0 6px 15px rgba(225, 29, 72, 0.4);
+    }
+
+    /* Nội dung Card */
+    .luxury-card-body {
+        padding: 28px 24px;
+    }
+
+    .room-category {
+        font-size: 13px;
+        color: #64748b;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        margin-bottom: 10px;
+        display: block;
+        font-weight: 500;
+    }
+
+    .room-name {
+        font-size: 22px;
+        color: #0f4c81;
+        font-weight: 700;
+        margin-bottom: 15px;
+        line-height: 1.3;
+    }
+
+    .room-name a {
+        color: inherit;
+        text-decoration: none;
+        transition: color 0.3s;
+    }
+
+    .room-name a:hover {
+        color: #d4af37;
+    }
+
+    .room-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 20px;
+        border-bottom: 1px solid #f1f5f9;
+        margin-bottom: 20px;
+    }
+
+    .room-stars {
+        color: #d4af37;
+        font-size: 14px;
+        letter-spacing: 2px;
+    }
+
+    .room-views {
+        color: #94a3b8;
+        font-size: 13px;
+        font-weight: 500;
+    }
+
+    /* Khu vực giá */
+    .room-footer {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+    }
+
+    .price-box {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .price-old {
+        font-size: 14px;
+        color: #94a3b8;
+        text-decoration: line-through;
+        margin-bottom: 4px;
+    }
+
+    .price-new {
+        font-size: 24px;
+        color: #d4af37;
+        font-weight: 700;
+        line-height: 1;
+    }
+    
+    .price-currency {
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    .btn-luxury-view {
+        background: #f8fafc;
+        color: #0f4c81;
+        text-decoration: none;
+        padding: 10px 20px;
+        border-radius: 12px;
+        font-size: 14px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .btn-luxury-view:hover {
+        background: #0f4c81;
+        color: #ffffff;
+        box-shadow: 0 8px 15px rgba(15, 76, 129, 0.2);
+    }
+
+    /* Animation Keyframes */
+    @@keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive */
+    @@media (max-width: 768px) {
+        .luxury-title { font-size: 40px; }
+        .luxury-search-form { flex-direction: column; padding: 24px; border-radius: 24px; }
+        .luxury-search-field, .luxury-btn-search { width: 100%; }
+        .section-title { font-size: 32px; }
+    }
+</style>
+
+<div class="luxury-hero">
+    <div class="luxury-hero-overlay"></div>
+    <div class="luxury-hero-content">
+        <h1 class="luxury-title">Trải Nghiệm Đẳng Cấp 5 Sao</h1>
+        <p class="luxury-subtitle">Website đặt phòng khách sạn cao cấp - VŨ THỊ HỒNG</p>
+        
+        <form action="/PublicRoom/Search" method="post" class="luxury-search-form">
+            <div class="luxury-search-field">
+                <input type="text" name="name" placeholder="Ví dụ: Phòng Tổng Thống 313" required>
+            </div>
+            <div class="luxury-search-field">
+                <select name="idType" required>
+                    <option value="0">Tất cả loại phòng</option>
+                    @foreach (var item in ViewBag.ListType)
+                    {
+                        <option value="@item.idType">@item.name</option>
+                    }
+                </select>
+            </div>
+            <div class="luxury-search-field">
+                <input type="number" name="numberAdult" required placeholder="Số người lớn" min="1">
+            </div>
+            <div class="luxury-search-field">
+                <input type="number" name="numberChildren" required placeholder="Số trẻ em" min="0">
+            </div>
+            <button type="submit" class="luxury-btn-search">Tìm Phòng Ngay</button>
+        </form>
+    </div>
+</div>
+
+<section class="luxury-section bg-light-luxury">
+    <div class="container">
+        <div class="section-heading-wrap">
+            <span class="section-subheading">Lựa Chọn Hàng Đầu</span>
+            <h2 class="section-title">Top Phòng Được Xem Nhiều Nhất</h2>
+        </div>
+        
+        <div class="row">
+            @foreach (var item in ViewBag.ListRoomTop5)
+            {
+                <div class="col-lg-4 col-md-6">
+                    <div class="luxury-card">
+                        <div class="luxury-card-img">
+                            <span class="badge-luxury-hot">HOT</span>
+                            <a href="/PublicRoom/DetailRoom/@item.idRoom">
+                                <img src="/Content/images/@item.image" alt="@item.name">
+                            </a>
+                        </div>
+                        <div class="luxury-card-body">
+                            <span class="room-category">@item.Type.name</span>
+                            <h3 class="room-name">
+                                <a href="/PublicRoom/DetailRoom/@item.idRoom">@item.name</a>
+                            </h3>
+                            
+                            <div class="room-meta">
+                                <div class="room-stars">
+                                    ★ ★ ★ ★ ★
+                                </div>
+                                <div class="room-views">
+                                    👁 @item.view lượt xem
+                                </div>
+                            </div>
+
+                            @{
+                                int price1 = item.cost - item.cost * item.discount / 100;
+                            }
+                            
+                            <div class="room-footer">
+                                <div class="price-box">
+                                    <span class="price-new">@price1.ToString("N0") <span class="price-currency">VNĐ</span></span>
+                                </div>
+                                <a href="/PublicRoom/DetailRoom/@item.idRoom" class="btn-luxury-view">Chi tiết</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="luxury-section" style="background-color: #ffffff;">
+    <div class="container">
+        <div class="section-heading-wrap">
+            <span class="section-subheading">Ưu Đãi Đặc Quyền</span>
+            <h2 class="section-title">Khám Phá Phòng Giảm Giá</h2>
+        </div>
+        
+        <div class="row">
+            @foreach (var item in ViewBag.ListRoomDiscount)
+            {
+                <div class="col-lg-4 col-md-6">
+                    <div class="luxury-card">
+                        <div class="luxury-card-img">
+                            @if(item.discount > 0)
+                            {
+                                <span class="badge-luxury-sale">-@item.discount% OFF</span>
+                            }
+                            <a href="/PublicRoom/DetailRoom/@item.idRoom">
+                                <img src="/Content/images/@item.image" alt="@item.name">
+                            </a>
+                        </div>
+                        <div class="luxury-card-body">
+                            <span class="room-category">@item.Type.name</span>
+                            <h3 class="room-name">
+                                <a href="/PublicRoom/DetailRoom/@item.idRoom">@item.name</a>
+                            </h3>
+                            
+                            <div class="room-meta">
+                                <div class="room-stars">
+                                    ★ ★ ★ ★ ★
+                                </div>
+                                <div class="room-views">
+                                    👁 @item.view lượt xem
+                                </div>
+                            </div>
+
+                            @{
+                                int price1 = item.cost - item.cost * item.discount / 100;
+                            }
+                            
+                            <div class="room-footer">
+                                <div class="price-box">
+                                    <span class="price-old">@item.cost.ToString("N0") VNĐ</span>
+                                    <span class="price-new">@price1.ToString("N0") <span class="price-currency">VNĐ</span></span>
+                                </div>
+                                <a href="/PublicRoom/DetailRoom/@item.idRoom" class="btn-luxury-view">Chi tiết</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+@*<section class="ftco-section bg-light">
+    <div class="container">
+        <div class="row justify-content-start mb-5 pb-3">
+            <div class="col-md-7 heading-section ftco-animate">
+               
+                <h2>Những dịch vụ của khách sạn</h2>
+            </div>
+        </div>
+        <div class="row d-flex">
+            @foreach (var item in ViewBag.ListService)
+            {
+                <div class="col-md-3 d-flex ftco-animate">
+                    <div class="blog-entry align-self-stretch">
+                        <a href="#" class="block-20" style="background-image: url('https://static.vecteezy.com/system/resources/previews/000/633/178/non_2x/vector-hotel-service-icons.jpg');width : 380px !important">
+                        </a>
+                        <div class="text p-4 d-block">
+                            <h3 class="heading mt-3"><a href="#">@item.name</a></h3>
+                            <div class="meta mb-3">
+                                <div>@item.cost VNĐ</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>*@
